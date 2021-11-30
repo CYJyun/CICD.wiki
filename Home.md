@@ -117,11 +117,11 @@ cp kubernetes.conf /etc/sysctl.d/kubernetes.conf
 sysctl -p /etc/sysctl.d/kubernetes.conf  
 
 3.2调整系统时区
-# 设置系统时区为 中国/上海
+ 设置系统时区为 中国/上海
 timedatectl set-timezone Asia/Shanghai
-# 将当前的UTC时间写入硬件时钟
+ 将当前的UTC时间写入硬件时钟
 timedatectl set-local-rtc 0
-# 重启依赖于系统时间的服务
+ 重启依赖于系统时间的服务
 systemctl restart rsyslog
 systemctl restart crond
 
@@ -149,8 +149,6 @@ deb http://mirrors.aliyun.com/ubuntu/ focal-security main restricted
 deb http://mirrors.aliyun.com/ubuntu/ focal-security universe
 deb http://mirrors.aliyun.com/ubuntu/ focal-security multiverse
 
-  将当前用户加入docker用户组中，便于用户使用
-  sudo use
 
 kubeadm config images list --kubernetes-version=v1.22.1
 k8s.gcr.io/kube-apiserver:v1.22.1
@@ -179,7 +177,7 @@ apt-get update
 apt-cache madison kubelet
 
 
-# 配置自启动
+配置自启动
 sudo systemctl enable kubelet && sudo systemctl start kubelet
 
 
